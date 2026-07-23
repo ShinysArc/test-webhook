@@ -2,6 +2,6 @@ on: workflow_dispatch
 jobs:
   deploy:
     runs-on: codebuild-test-webhook-${{ github.run_id }}-${{ github.run_attempt }}
-    environment: workspace-dev
+    environment: workspace/dev
     steps:
       - run: echo "deployed"
