@@ -1,0 +1,11 @@
+name: cancel-test
+on: workflow_dispatch
+jobs:
+  microvm:
+    runs-on: codebuild-microvm-cancel-test-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - run: echo "start $(date -u +%FT%TZ) on $(uname -m)"; sleep 1800
+  ec2:
+    runs-on: codebuild-ec2-cancel-test-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - run: echo "start $(date -u +%FT%TZ) on $(uname -m)"; sleep 1800
